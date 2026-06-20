@@ -1,0 +1,79 @@
+[2026-06-18 02:16:24,642] INFO: Creating initial SQLite database file at C:\Users\ayoub\Desktop\projet desktop\database\ayoub1.db
+[2026-06-18 02:16:24,927] INFO: Defaulting to SQLite local database at C:\Users\ayoub\Desktop\projet desktop\database\ayoub1.db
+[2026-06-18 02:16:35,136] INFO: Created default admin user.
+[2026-06-18 02:16:40,385] INFO: Created default clients.
+[2026-06-18 02:16:42,863] INFO: Created default fournisseurs.
+[2026-06-18 02:16:44,387] INFO: Created default devis.
+[2026-06-18 02:16:46,381] INFO: Created default facture.
+[2026-06-18 02:16:46,706] INFO: Defaulting to SQLite local database at C:\Users\ayoub\Desktop\projet desktop\database\ayoub1.db
+[2026-06-18 02:16:46,907] WARNING: FPDF is not installed. PDF export will be disabled.
+[2026-06-18 03:00:45,562] INFO: Defaulting to SQLite local database at C:\Users\ayoub\Desktop\projet desktop\database\ayoub1.db
+[2026-06-18 03:00:48,214] INFO: Created default produits.
+[2026-06-18 03:00:49,657] INFO: Created default prestations.
+[2026-06-18 03:00:50,590] INFO: Created default commandes.
+[2026-06-18 03:00:50,823] WARNING: FPDF is not installed. PDF export will be disabled.
+[2026-06-18 11:25:43,746] INFO: Defaulting to SQLite local database at C:\Users\ayoub\Desktop\projet desktop\database\ayoub1.db
+[2026-06-18 11:25:43,789] INFO: Defaulting to SQLite local database at C:\Users\ayoub\Desktop\projet desktop\database\ayoub1.db
+[2026-06-18 11:25:44,460] WARNING: FPDF is not installed. PDF export will be disabled.
+[2026-06-18 11:25:44,502] WARNING: FPDF is not installed. PDF export will be disabled.
+[2026-06-19 23:40:51,984] INFO: Driver: SQLite -> C:\Users\ayoub\Downloads\projet desktop\database\ayoub1.db
+[2026-06-19 23:41:03,775] ERROR: Erreur fatale:
+Traceback (most recent call last):
+  File "c:/Users/ayoub/Downloads/projet desktop/main.py", line 1880, in main
+    app = App(db, pdf)
+  File "c:/Users/ayoub/Downloads/projet desktop/main.py", line 479, in __init__
+    super().__init__()
+  File "C:\Users\ayoub\AppData\Local\Programs\Python\Python38\lib\tkinter\__init__.py", line 2272, in __init__
+    self._loadtk()
+  File "C:\Users\ayoub\AppData\Local\Programs\Python\Python38\lib\tkinter\__init__.py", line 2306, in _loadtk
+    self.protocol("WM_DELETE_WINDOW", self.destroy)
+  File "C:\Users\ayoub\AppData\Local\Programs\Python\Python38\lib\tkinter\__init__.py", line 2194, in wm_protocol
+    command = self._register(func)
+TypeError: _register() takes 1 positional argument but 2 were given
+
+[2026-06-20 00:03:59,182] INFO: Driver: SQLite -> C:\Users\ayoub\Downloads\projet desktop\database\ayoub1.db
+[2026-06-20 00:04:40,415] ERROR: Email ou mot de passe incorrect.
+[2026-06-20 00:04:49,163] ERROR: Email ou mot de passe incorrect.
+[2026-06-20 00:04:56,410] ERROR: Email ou mot de passe incorrect.
+[2026-06-20 00:05:52,514] ERROR: Email ou mot de passe incorrect.
+[2026-06-20 00:07:41,945] ERROR: Email ou mot de passe incorrect.
+[2026-06-20 00:07:54,904] ERROR: Email ou mot de passe incorrect.
+[2026-06-20 00:09:45,387] ERROR: Email ou mot de passe incorrect.
+[2026-06-20 00:09:53,254] ERROR: Email ou mot de passe incorrect.
+[2026-06-20 00:44:16,215] ERROR: Email ou mot de passe incorrect.
+[2026-06-20 00:44:53,009] ERROR: Email ou mot de passe incorrect.
+[2026-06-20 00:45:23,859] ERROR: Email ou mot de passe incorrect.
+[2026-06-20 00:45:42,040] ERROR: Email ou mot de passe incorrect.
+[2026-06-20 01:00:31,113] ERROR: Email ou mot de passe incorrect.
+[2026-06-20 01:35:20,530] INFO: Driver: SQLite -> C:\Users\ayoub\Downloads\projet desktop\database\ayoub1.db
+[2026-06-20 01:35:32,870] ERROR: SQL err: INSERT INTO users (name, email, password, role, active, created_at) VALUES (?, ?, ?, ?, ?, ?) | ('Ayoub Admin', 'admin@gmail.com', '$2b$12$jCMnV3lHdkGBbKPf51kPO.HeTJ3lE29FFtuoybFqIXE/o3r4Exrqu', 'admin', 1, '2026-06-20 01:35:32') | NOT NULL constraint failed: users.username
+[2026-06-20 01:35:33,583] ERROR: Erreur fatale:
+Traceback (most recent call last):
+  File "c:/Users/ayoub/Downloads/projet desktop/main.py", line 1890, in main
+    db.execute(
+  File "c:/Users/ayoub/Downloads/projet desktop/main.py", line 321, in execute
+    cur.execute(sql, params or ())
+sqlite3.IntegrityError: NOT NULL constraint failed: users.username
+
+[2026-06-20 01:37:31,195] INFO: Driver: SQLite -> C:\Users\ayoub\Downloads\projet desktop\database\ayoub1.db
+[2026-06-20 02:17:58,036] INFO: Driver: SQLite -> C:\Users\ayoub\Downloads\projet desktop\database\ayoub1.db
+[2026-06-20 02:31:00,364] INFO: Driver: SQLite -> <pyodbc.Connection object at 0x000001C4C40BA780>
+[2026-06-20 02:31:00,532] ERROR: Erreur fatale:
+Traceback (most recent call last):
+  File "c:/Users/ayoub/Downloads/projet desktop/main.py", line 1902, in main
+    db.initialize()
+  File "c:/Users/ayoub/Downloads/projet desktop/main.py", line 174, in initialize
+    self._connection = self.connect()
+  File "c:/Users/ayoub/Downloads/projet desktop/main.py", line 147, in connect
+    return self._sqlite()
+  File "c:/Users/ayoub/Downloads/projet desktop/main.py", line 169, in _sqlite
+    c = sqlite3.connect(str(self.db_path), check_same_thread=False)
+sqlite3.OperationalError: unable to open database file
+
+[2026-06-20 14:27:57,880] ERROR: Erreur fatale:
+Traceback (most recent call last):
+  File "c:/Users/ayoub/Downloads/projet desktop/main.py", line 1469, in main
+    conn = pyodbc.connect(conn_str)
+pyodbc.OperationalError: ('08001', "[08001] [Microsoft][ODBC Driver 17 for SQL Server]Fournisseur de mémoire partagée : Erreur de délai d'attente [258].  (258) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Délai d'attente de connexion expiré (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Impossible de terminer le processus de connexion en raison d'un retard dans la réponse de connexion (258)")
+
+[2026-06-20 17:04:10,715] ERROR: Erreur de connexion a la base de donnees: no such table: users

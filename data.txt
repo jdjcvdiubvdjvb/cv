@@ -1,0 +1,129 @@
+-- =====================================================
+-- 1. Création de la base de données
+-- =====================================================
+CREATE DATABASE AyoubGestionDB;
+GO
+
+-- =====================================================
+-- 2. Utilisation de la base de données
+-- =====================================================
+USE AyoubGestionDB;
+GO
+
+-- =====================================================
+-- 3. Création des tables (Schema pour SQL Server)
+-- =====================================================
+
+CREATE TABLE users (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    name NVARCHAR(255) NOT NULL,
+    email NVARCHAR(255) NOT NULL UNIQUE,
+    password NVARCHAR(255) NOT NULL,
+    role NVARCHAR(50) NOT NULL DEFAULT 'user',
+    city NVARCHAR(100),
+    phone NVARCHAR(50),
+    avatar NVARCHAR(255),
+    active INT DEFAULT 1,
+    created_at DATETIME NOT NULL
+);
+
+CREATE TABLE clients (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    user_id INT NOT NULL DEFAULT 1,
+    company NVARCHAR(255) NOT NULL,
+    ice NVARCHAR(50),
+    email NVARCHAR(255),
+    phone NVARCHAR(50),
+    city NVARCHAR(100),
+    address NVARCHAR(MAX),
+    created_at DATETIME NOT NULL
+);
+
+CREATE TABLE fournisseurs (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    user_id INT NOT NULL DEFAULT 1,
+    company NVARCHAR(255) NOT NULL,
+    ice NVARCHAR(50),
+    email NVARCHAR(255),
+    phone NVARCHAR(50),
+    city NVARCHAR(100),
+    address NVARCHAR(MAX),
+    created_at DATETIME NOT NULL
+);
+
+CREATE TABLE commandes (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    user_id INT NOT NULL DEFAULT 1,
+    ref NVARCHAR(100) NOT NULL UNIQUE,
+    type NVARCHAR(50),
+    person_id INT,
+    bon_commande NVARCHAR(100),
+    prix_total DECIMAL(10,2),
+    date DATE,
+    statut NVARCHAR(50),
+    pdf NVARCHAR(255),
+    created_at DATETIME NOT NULL
+);
+
+CREATE TABLE devis (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    user_id INT NOT NULL DEFAULT 1,
+    reference NVARCHAR(100) NOT NULL UNIQUE,
+    client_id INT,
+    objet NVARCHAR(255),
+    date DATE,
+    montant_ht DECIMAL(10,2),
+    montant_ttc DECIMAL(10,2),
+    statut NVARCHAR(50),
+    created_at DATETIME NOT NULL,
+    FOREIGN KEY(client_id) REFERENCES clients(id) ON DELETE SET NULL
+);
+
+CREATE TABLE factures (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    user_id INT NOT NULL DEFAULT 1,
+    invoice_number NVARCHAR(100) NOT NULL UNIQUE,
+    client_id INT,
+    commande_ref NVARCHAR(100),
+    date DATE,
+    montant_ht DECIMAL(10,2),
+    tva INT,
+    montant_ttc DECIMAL(10,2),
+    statut NVARCHAR(50),
+    created_at DATETIME NOT NULL,
+    FOREIGN KEY(client_id) REFERENCES clients(id) ON DELETE SET NULL
+);
+
+CREATE TABLE produits (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    user_id INT NOT NULL DEFAULT 1,
+    name NVARCHAR(255) NOT NULL,
+    sku NVARCHAR(100),
+    price DECIMAL(10,2),
+    stock INT DEFAULT 0,
+    created_at DATETIME NOT NULL
+);
+
+CREATE TABLE prestations (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    user_id INT NOT NULL DEFAULT 1,
+    designation NVARCHAR(255) NOT NULL,
+    price DECIMAL(10,2),
+    usages INT DEFAULT 0,
+    created_at DATETIME NOT NULL
+);
+
+-- =====================================================
+-- 4. Création d'un compte Super Admin par défaut
+-- =====================================================
+-- Le mot de passe ici est '123456' haché avec bcrypt
+INSERT INTO users (name, email, password, role, active, created_at)
+VALUES (
+    'Super Admin', 
+    'admin@gmail.com', 
+    '$2b$12$K8/g.a1k7J6N1F8G8Q9K.eK8/g.a1k7J6N1F8G8Q9K.eK8/g.a1k', -- (Exemple de hash bcrypt pour 123456)
+    'admin', 
+    1, 
+    GETDATE()
+);
+GO
