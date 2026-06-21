@@ -77,3 +77,7 @@ Traceback (most recent call last):
 pyodbc.OperationalError: ('08001', "[08001] [Microsoft][ODBC Driver 17 for SQL Server]Fournisseur de mémoire partagée : Erreur de délai d'attente [258].  (258) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Délai d'attente de connexion expiré (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Impossible de terminer le processus de connexion en raison d'un retard dans la réponse de connexion (258)")
 
 [2026-06-20 17:04:10,715] ERROR: Erreur de connexion a la base de donnees: no such table: users
+[2026-06-20 17:40:24,511] ERROR: SQL err: INSERT INTO prestations (designation, price, user_id, created_at) VALUES (?, ?, ?, ?) | ['bb', 'hhhhh', 1, '2026-06-20T17:40:24.464664'] | no such table: prestations
+[2026-06-20 17:40:24,542] ERROR: Erreur: no such table: prestations
+[2026-06-20 17:53:49,050] ERROR: Email ou mot de passe incorrect.
+[2026-06-20 18:43:56,978] ERROR: Erreur PDF: fpdf non installe. Veuillez installer 'fpdf' via pip.
